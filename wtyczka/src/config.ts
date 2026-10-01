@@ -29,9 +29,8 @@ export const DEV_CONFIG = {
     // URL Wsparcie/Autor
     SUPPORT_URL: "https://www.instagram.com/76mikus/",
 
-    // SUPABASE DATABASE (Professional & CSP-Friendly)
-    SUPABASE_URL: "https://lvbxiqtintdoyxkljgwd.supabase.co",
-    SUPABASE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx2YnhpcXRpbnRkb3l4a2xqZ3dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1MjM3OTIsImV4cCI6MjA5MTA5OTc5Mn0.TortjVCWlTOHlz7yw1PbtuY_bf-OE5mGQunp481W-KY",
+    // NEON TECH DATABASE
+    NEON_URL: "postgresql://neondb_owner:npg_Ms6OAPlQ3Drh@ep-bitter-wildflower-b4dmvht0-pooler.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require",
 
     // Model Sztucznej Inteligencji i Prompty
     AI_MODEL: "llama-3.3-70b-versatile",

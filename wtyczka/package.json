@@ -11,9 +11,10 @@
         "obfuscate": "npx javascript-obfuscator ./build/chrome-mv3-prod --output ./build/chrome-mv3-prod --compact true --self-defending true --string-array true"
     },
     "dependencies": {
+        "@neon/config": "^1.8.3",
+        "@neondatabase/serverless": "^1.2.0",
         "@plasmohq/messaging": "^0.7.2",
         "@plasmohq/storage": "^1.15.0",
-        "@supabase/supabase-js": "^2.101.1",
         "plasmo": "^0.90.5",
         "react": "18.2.0",
         "react-dom": "18.2.0",
