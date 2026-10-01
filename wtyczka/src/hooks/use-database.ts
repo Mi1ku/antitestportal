@@ -1,6 +1,6 @@
 import { Storage } from "@plasmohq/storage"
 import { useState, useEffect } from "react"
-import { supabase } from "~lib/supabase"
+import { sql } from "~lib/db"
 import { DEV_CONFIG } from "~config";
 
 const storage = new Storage();
@@ -46,12 +46,10 @@ export default function useDatabase() {
     const fetchData = async () => {
         try {
             // Fetch keys (licenses)
-            const { data: keysData, error: keysError } = await supabase.from('antitest_licenses').select('*');
-            if (keysError) throw keysError;
+            const keysData = await sql`SELECT * FROM antitest_licenses`;
 
             // Fetch bans
-            const { data: bansData, error: bansError } = await supabase.from('antitest_bans').select('hwid');
-            if (bansError) throw bansError;
+            const bansData = await sql`SELECT hwid FROM antitest_bans`;
 
             const mappedKeys: DbKey[] = (keysData || []).map(k => ({
                 id: k.id,
@@ -78,7 +76,7 @@ export default function useDatabase() {
                     bound_hwids: [],
                     max_hwids: 100
                 };
-                await supabase.from('antitest_licenses').insert(adminKey);
+                await sql`INSERT INTO antitest_licenses (key, role, expires_at, points, owner_name, reflink, bound_hwids, max_hwids) VALUES (${adminKey.key}, ${adminKey.role}, ${adminKey.expires_at}, ${adminKey.points}, ${adminKey.owner_name}, ${adminKey.reflink}, ${adminKey.bound_hwids}, ${adminKey.max_hwids})`;
                 return fetchData(); // Refresh
             }
 
@@ -100,45 +98,39 @@ export default function useDatabase() {
         getOrCreateHWID().then(hw => setHwid(hw));
         fetchData();
 
-        // Realtime Subscription
-        const channel = supabase.channel('antitest_db_sync')
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'antitest_licenses' }, fetchData)
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'antitest_bans' }, fetchData)
-            .subscribe();
+        // Polling (Fallback for Realtime)
+        const interval = setInterval(fetchData, 10000);
 
-        return () => { supabase.removeChannel(channel); };
+        return () => { clearInterval(interval); };
     }, []);
 
     const addKey = async (key: string, role: 'user' | 'admin' = 'user', days: number | 'never' = 30, ownerName: string = "") => {
         const expires_at = days === 'never' ? 'never' : new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
         const reflink = key.substring(0, 4).toUpperCase() + Math.floor(Math.random() * 999);
         
-        await supabase.from('antitest_licenses').insert({
-            key, role, expires_at, reflink, owner_name: ownerName,
-            points: 0, bound_hwids: [], max_hwids: 3
-        });
+        await sql`INSERT INTO antitest_licenses (key, role, expires_at, reflink, owner_name, points, bound_hwids, max_hwids) VALUES (${key}, ${role}, ${expires_at}, ${reflink}, ${ownerName}, 0, '{}', 3)`;
         await fetchData();
     };
 
     const updateKey = async (id: string, updates: Partial<DbKey>) => {
-        const mappedUpdates: any = {};
-        if (updates.key) mappedUpdates.key = updates.key;
-        if (updates.role) mappedUpdates.role = updates.role;
-        if (updates.points !== undefined) mappedUpdates.points = updates.points;
-        if (updates.ownerName) mappedUpdates.owner_name = updates.ownerName;
-        if (updates.reflink) mappedUpdates.reflink = updates.reflink;
-        if (updates.boundHwids) mappedUpdates.bound_hwids = updates.boundHwids;
-        if (updates.maxHwids !== undefined) mappedUpdates.max_hwids = updates.maxHwids;
-        if (updates.expiresAt !== undefined) {
-             mappedUpdates.expires_at = updates.expiresAt === 'never' ? 'never' : new Date(updates.expiresAt).toISOString();
-        }
-
-        await supabase.from('antitest_licenses').update(mappedUpdates).eq('id', id);
+        const existing = db?.keys.find(k => k.id === id);
+        if (!existing) return;
+        const eAt = updates.expiresAt === 'never' ? 'never' : (updates.expiresAt ? new Date(updates.expiresAt).toISOString() : existing.expiresAt === 'never' ? 'never' : new Date(existing.expiresAt).toISOString());
+        await sql`UPDATE antitest_licenses SET 
+            key = ${updates.key ?? existing.key},
+            role = ${updates.role ?? existing.role},
+            points = ${updates.points ?? existing.points},
+            owner_name = ${updates.ownerName ?? existing.ownerName || null},
+            reflink = ${updates.reflink ?? existing.reflink},
+            bound_hwids = ${updates.boundHwids ?? existing.boundHwids || []},
+            max_hwids = ${updates.maxHwids ?? existing.maxHwids},
+            expires_at = ${eAt}
+            WHERE id = ${id}`;
         await fetchData();
     };
 
-    const deleteKey = async (id: string) => {
-        await supabase.from('antitest_licenses').delete().eq('id', id);
+const deleteKey = async (id: string) => {
+        await sql`DELETE FROM antitest_licenses WHERE id = ${id}`;
         await fetchData();
     };
 
@@ -171,14 +163,11 @@ export default function useDatabase() {
                 const refKey = db.keys.find(k => k.reflink.toLowerCase() === referralCode.toLowerCase().trim());
                 if (refKey && refKey.id !== found.id) {
                     pts += 25;
-                    await supabase.from('antitest_licenses').update({ points: refKey.points + 50 }).eq('id', refKey.id);
+                    await sql`UPDATE antitest_licenses SET points = ${refKey.points + 50} WHERE id = ${refKey.id}`;
                 }
             }
             
-            await supabase.from('antitest_licenses').update({ 
-                bound_hwids: nextBoundHwids, 
-                points: pts 
-            }).eq('id', found.id);
+            await sql`UPDATE antitest_licenses SET bound_hwids = ${nextBoundHwids}, points = ${pts} WHERE id = ${found.id}`;
             
             const updatedUser = { ...found, bound_hwids: nextBoundHwids, points: pts };
             return { success: true, user: updatedUser };
@@ -190,7 +179,7 @@ export default function useDatabase() {
     const addPoints = async (id: string, amount: number) => {
         const found = db?.keys.find(k => k.id === id);
         if (!found) return;
-        await supabase.from('antitest_licenses').update({ points: (found.points || 0) + amount }).eq('id', id);
+        await sql`UPDATE antitest_licenses SET points = ${(found.points || 0) + amount} WHERE id = ${id}`;
         await fetchData();
     };
 
@@ -218,9 +207,9 @@ export default function useDatabase() {
     const toggleBan = async (hwidToBan: string) => {
         const isBanned = db?.bannedHwids?.includes(hwidToBan);
         if (isBanned) {
-            await supabase.from('antitest_bans').delete().eq('hwid', hwidToBan);
+            await sql`DELETE FROM antitest_bans WHERE hwid = ${hwidToBan}`;
         } else {
-            await supabase.from('antitest_bans').insert({ hwid: hwidToBan });
+            await sql`INSERT INTO antitest_bans (hwid) VALUES (${hwidToBan})`;
         }
         await fetchData();
     };
