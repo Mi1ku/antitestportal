@@ -1,6 +1,8 @@
 # 💎 AntiTestportal+ v1.0.0 OFFICIAL
 ### 🛰️ SUPREME MASTER EDITION | The most advanced tool for Testportal
-**Official Documentation | Developed by mi1ku Systems (76mikus)** 🏙️🛡️🚀
+**Official documentation | Created by Mikołaj Andrzej Kuś (Mi1ku)** 🏙️🛡️🚀
+
+> **Responsible use:** This project is not affiliated with Testportal. Do not use it during live assessments or to bypass assessment rules.
 
 ![Status](https://img.shields.io/badge/STATUS-UNDETECTED-brightgreen?style=for-the-badge&logo=shield)
 ![Version](https://img.shields.io/badge/version-1.0.0_OFFICIAL-00d4ff?style=for-the-badge)
@@ -98,7 +100,7 @@ A: This is normal. It only works on test pages (`/exam/`) to avoid problems.
 
 ## ⚖️ Legal & Copyright
 
-**Owner of this project: Mikuś (mi1ku / 76mikus).**
+**Owner of this project: Mikołaj Andrzej Kuś (Mi1ku).**
 
 > 🛒 **GET A KEY:**
 > To get a key or try the plugin, write to the author:
@@ -111,4 +113,4 @@ This software ("AntiTestportal+") is only for **learning** and testing web secur
 3.  **License:** For private use only. Do not sell this under a different name.
 
 ---
-**© 2026 Mikuś (mi1ku Systems). All rights reserved.** 🏙️🛡️🚀⚓
+**© 2026 Mikołaj Andrzej Kuś (Mi1ku). All rights reserved.** 🏙️🛡️🚀⚓
