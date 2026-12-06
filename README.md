@@ -1,6 +1,6 @@
 # 💎 AntiTestportal+ v1.0.0 OFFICIAL
 ### 🛰️ SUPREME MASTER EDITION | The most advanced tool for Testportal
-**Official documentation | Created by Mikołaj Andrzej Kuś (Mi1ku)** 🏙️🛡️🚀
+**Official documentation | Created by Mi1ku** 🏙️🛡️🚀
 
 > **Responsible use:** This project is not affiliated with Testportal. Do not use it during live assessments or to bypass assessment rules.
 
@@ -15,16 +15,11 @@
 ## 📥 USER GUIDE
 
 ### How to Install (For Build Owners)
-1.  **Download**: Get the **`AntiTestportal-Plus-v1.0.0.zip`** file from the Releases section.
-2.  **Unpack**: Unzip the file to a folder (for example, on your desktop).
-3.  **Open Chrome**: Go to `chrome://extensions`.
-4.  **Developer Mode**: Enable the **"Developer mode"** switch (top right corner).
-5.  **Load**: Click **"Load unpacked"** and select the project folder.
-6.  **Done!** The "A" icon will appear. The Ghost Shield system starts automatically when you take a test.
+1. In `wtyczka`, run `npm ci` and then `npm run build`.
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select `wtyczka/build/chrome-mv3-prod`.
 
-### First Steps
-After you click the icon, it will ask for a **License Key**.
-👉 Enter the key from the administrator (**76mikus**) to use AI features and the Side Dock.
+The public build contains no API or database credentials. AI and license features remain unavailable until connected to a trusted server-side service.
 
 ---
 
@@ -100,17 +95,15 @@ A: This is normal. It only works on test pages (`/exam/`) to avoid problems.
 
 ## ⚖️ Legal & Copyright
 
-**Owner of this project: Mikołaj Andrzej Kuś (Mi1ku).**
+**Owner of this project: Mi1ku.**
 
-> 🛒 **GET A KEY:**
-> To get a key or try the plugin, write to the author:
-> 👉 **[instagram.com/76mikus](https://www.instagram.com/76mikus/)**
+> Project information: [https://76mikus.pl](https://76mikus.pl)
 
 This software ("AntiTestportal+") is only for **learning** and testing web security. It shows problems in online test systems.
 
 1.  **Responsibility:** The author is not responsible for any damage or if you use this to break school rules. You use it at your own risk.
-2.  **Copyright:** Do not copy or change the code without the author's (**76mikus**) permission.
+2.  **Copyright:** Do not copy or change the code without the author's (**Mi1ku**) permission.
 3.  **License:** For private use only. Do not sell this under a different name.
 
 ---
-**© 2026 Mikołaj Andrzej Kuś (Mi1ku). All rights reserved.** 🏙️🛡️🚀⚓
+**© 2026 Mi1ku. All rights reserved.** 🏙️🛡️🚀⚓

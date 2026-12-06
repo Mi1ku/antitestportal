@@ -128,19 +128,6 @@ export class KeyService {
         } catch (e) { }
 
         this.fileKeysCache = fileKeys;
-
-        if (fileKeys.length === 0 && localKeys.length === 0) {
-            const adminKey: LicenseKey = {
-                code: "admin",
-                type: 'ADMIN',
-                expiresAt: null,
-                createdAt: Date.now(),
-                createdBy: "SYSTEM",
-                note: "Default System Admin"
-            };
-            localKeys.push(adminKey);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(localKeys));
-        }
     }
 
     private static fileKeysCache: LicenseKey[] = [];
@@ -166,9 +153,6 @@ export class KeyService {
     }
 
     static async validateKey(code: string): Promise<{ valid: boolean, type?: 'ADMIN' | 'USER', reason?: string }> {
-        // Dev bypass
-        if (code === "mikus" || code === "zsa") return { valid: true, type: 'USER' };
-
         // 1. Find key
         const key = await this.getKey(code);
         if (!key) return { valid: false, reason: "Klucz nie istnieje!" };

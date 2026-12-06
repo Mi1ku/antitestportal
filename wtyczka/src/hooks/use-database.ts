@@ -44,6 +44,12 @@ export default function useDatabase() {
     const [isLoading, setIsLoading] = useState(true);
 
     const fetchData = async () => {
+        if (!DEV_CONFIG.NEON_URL) {
+            setDb({ version: DEV_CONFIG.VERSION, keys: [], bannedHwids: [] });
+            setIsLoading(false);
+            return;
+        }
+
         try {
             // Fetch keys (licenses)
             const keysData = await sql`SELECT * FROM antitest_licenses`;
@@ -63,21 +69,14 @@ export default function useDatabase() {
                 maxHwids: k.max_hwids || 3
             }));
 
-            // Handle Empty Keys -> Initial Seed (Admin)
+            // An empty database must not receive a public default administrator key.
             if (mappedKeys.length === 0) {
-                console.log("[Supreme DB] No keys found. Initializing Admin...");
-                const adminKey = {
-                    key: "mikus",
-                    role: "admin",
-                    expires_at: 'never',
-                    points: 9999,
-                    owner_name: "mi1ku (Root)",
-                    reflink: "MIKUS100",
-                    bound_hwids: [],
-                    max_hwids: 100
-                };
-                await sql`INSERT INTO antitest_licenses (key, role, expires_at, points, owner_name, reflink, bound_hwids, max_hwids) VALUES (${adminKey.key}, ${adminKey.role}, ${adminKey.expires_at}, ${adminKey.points}, ${adminKey.owner_name}, ${adminKey.reflink}, ${adminKey.bound_hwids}, ${adminKey.max_hwids})`;
-                return fetchData(); // Refresh
+                setDb({
+                    version: DEV_CONFIG.VERSION,
+                    keys: [],
+                    bannedHwids: (bansData || []).map(b => b.hwid)
+                });
+                return;
             }
 
             setDb({

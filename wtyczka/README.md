@@ -22,9 +22,9 @@ Take control of the clock. Stop the countdown whenever you need more time to thi
 - **Freeze Mode:** Holds the timer at its current state locally.
 
 ### 🧠 SUPREME AI CORTEX (Auto-Clicker & Side Dock)
-Instant access to solutions and automatic test answering without breaking immersion.
+AI and license-database integrations require a trusted server-side service.
 - **Gemini 1.5 Flash Auto-Solver:** If Auto-Answer Genius is active, the extension will instantly read the question, ping the AI model, and highlight the correct option on the test for you. 
-- **Developer Bound API Key:** End-users don't have to provide any keys. The Gemini API key is securely embedded in the `config.ts` file before the deploy phase.
+- **AI integration:** No API credentials are included in this repository or extension bundle. Connect AI services through a trusted server-side component; client-side extension code cannot keep API keys secret.
 - **AI Solver Status Bar:** Contains a visually stunning animation predicting AI response times and reading status.
 - **Instant Frames (Free Mode):** Connects directly with Perplexity / Google, feeding it your questions natively in a 400px side window.
 - **Panic Mode:** Hide everything completely with a smooth transition using `Shift + Q` or toggle dock with `Shift + B`.
@@ -56,23 +56,20 @@ Experience the most beautiful UI ever built for an extension.
 ---
 
 ## 🔐 Installation & Usage
-**AntiTestportal+** is a fully self-contained extension. Unlike previous versions, it does not require an external "heart" or server to function—everything you need is bundled inside.
+The public source intentionally ships without database or AI credentials. License and AI integrations are unavailable until a trusted server-side service is configured; do not embed secrets in a distributed extension.
 
-1. Download the latest `AntiTestportal-Plus-v1.5.0.zip`.
-2. Extract the folder to a permanent location.
-3. Open `chrome://extensions` in your browser.
-4. Enable **Developer Mode** (top right toggle).
-5. Click **Load Unpacked** and select the **extracted folder**.
-6. Pin the extension for quick access.
-7. Enter your **mikus** admin key to activate full Supreme functionality.
+1. Run `npm ci` and `npm run build` in this directory.
+2. Open `chrome://extensions` in your browser and enable **Developer Mode**.
+3. Click **Load unpacked** and select `build/chrome-mv3-prod`.
+4. Pin the extension for quick access.
 
 ---
 
 ## 🛒 Purchase & Access
-To gain user access or buy a license key to use the tool, contact me directly via Instagram:
-👉 **[@76mikus](https://www.instagram.com/76mikus/)**
+For project information and access updates, visit:
+👉 **[Mi1ku website](https://76mikus.pl)**
 
 ---
 
-> **Supreme Note:** No external heart or server needed. Everything is local and secure. 
-> Developed by **Mikuś** with ❤️ for **Bixyy**.
+> **Security note:** AI and license features require a trusted server-side service; no private credentials are shipped in the client.
+> Developed by **Mi1ku** with ❤️ for **Bixyy**.

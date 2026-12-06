@@ -3,7 +3,7 @@
     "displayName": "AntiTestportal+",
     "version": "1.0.0",
     "description": "Zaawansowane narzedzie edukacyjne do Testportal z funkcjami Time Freeze, Ghost Shield oraz Side Dock AI.",
-    "author": "mi1ku",
+    "author": "Mi1ku",
     "scripts": {
         "dev": "plasmo dev",
         "build": "plasmo build && npm run obfuscate",

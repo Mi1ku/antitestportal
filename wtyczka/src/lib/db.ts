@@ -1,5 +1,3 @@
-import { neon } from "@neondatabase/serverless";
-import { DEV_CONFIG } from "~config";
-
-// NEON SQL CLIENT (Serverless WebSocket)
-export const sql = neon(DEV_CONFIG.NEON_URL);
+export const sql = (_strings: TemplateStringsArray, ..._values: unknown[]): never => {
+    throw new Error("Database access is disabled in this public client build.");
+};
